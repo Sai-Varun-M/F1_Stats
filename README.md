@@ -4,8 +4,10 @@ A clean, interactive Streamlit web application that uses the `fastf1` and `plotl
 
 ## Features
 - **Past Race Analysis**: View session results, compare driver lap times, and analyze telemetry (speed, throttle, brake, gear) and tire strategies for any past race session.
-- **Circuit Track Mapping**: View an accurate 2D representation of any F1 circuit by parsing physical X/Y telemetry data.
-- **Live Event Tracker**: Real-time integration skeleton to display the track layout alongside a dashboard leaderboard.
+- **On-Track Race Replay**: Watch an animated replay of the race on an accurate 2D track map using real X/Y coordinates, complete with a physics-based, live-syncing animated leaderboard.
+- **Tire Strategy Visualization**: Interactive charts showing tire compound usage across the race with authentic Pirelli F1 colors.
+- **Live Event Tracker**: Simulation of a live track layout alongside a dashboard leaderboard showing driver positions and abbreviations.
+- **Premium F1 UI**: A fully responsive dark-themed dashboard built with Streamlit and Plotly to emulate the look of professional F1 timing screens.
 
 ## Prerequisites
 - Python 3.9+

@@ -32,38 +32,60 @@ def plot_track_map(tel):
     fig.add_trace(go.Scatter(
         x=x, y=y,
         mode='lines',
-        line=dict(color='gray', width=4),
+        line=dict(color='#e10600', width=6),
         name='Track Layout',
+        hoverinfo='skip'
     ))
     
     # In a real live environment, we would overplot driver X/Y coordinates here
-    # For demonstration, we just show the start/finish line
+    # For demonstration, we just show some dummy driver positions
     try:
         start_x = x.iloc[0]
         start_y = y.iloc[0]
+        
+        # Simulate two cars battling
+        offset = len(x) // 10
+        
         fig.add_trace(go.Scatter(
             x=[start_x], y=[start_y],
-            mode='markers',
-            marker=dict(size=12, color='green', symbol='square'),
-            name='Start/Finish'
+            mode='markers+text',
+            text=['VER'],
+            textposition="top center",
+            textfont=dict(color='#0600ef', size=14, family="Outfit, sans-serif"),
+            marker=dict(size=14, color='#0600ef', symbol='circle', line=dict(color='white', width=2)),
+            name='VER',
+            hoverinfo="text",
+            hovertext="VER<br>P1"
+        ))
+        
+        fig.add_trace(go.Scatter(
+            x=[x.iloc[offset]], y=[y.iloc[offset]],
+            mode='markers+text',
+            text=['NOR'],
+            textposition="top center",
+            textfont=dict(color='#ff8700', size=14, family="Outfit, sans-serif"),
+            marker=dict(size=14, color='#ff8700', symbol='circle', line=dict(color='white', width=2)),
+            name='NOR',
+            hoverinfo="text",
+            hovertext="NOR<br>P2"
         ))
     except:
         pass
 
     fig.update_layout(
-        title="Live Track Map (Simulated Overlay)",
+        template='plotly_dark',
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
         xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
         yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, scaleanchor="x", scaleratio=1),
-        margin=dict(l=0, r=0, t=40, b=0),
-        height=600
+        margin=dict(l=0, r=0, t=10, b=0),
+        height=500,
+        showlegend=False
     )
     
     st.plotly_chart(fig, use_container_width=True)
 
 def render_dummy_leaderboard(session_loaded):
-    st.subheader("Leaderboard")
     if not session_loaded:
         st.info("Load a circuit to see the leaderboard.")
         return
@@ -77,4 +99,8 @@ def render_dummy_leaderboard(session_loaded):
     })
     
     # Use st.dataframe for a neat table
-    st.dataframe(df, hide_index=True, use_container_width=True)
+    st.dataframe(
+        df, 
+        hide_index=True, 
+        use_container_width=True,
+    )
